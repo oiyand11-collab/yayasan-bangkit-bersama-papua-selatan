@@ -194,6 +194,31 @@ footer li a:hover{color:var(--gold)}
 
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}
 .wa-float:hover{transform:scale(1.08)}
+
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+.card li{padding:0 0 0 26px}
+.card li::before{top:17px}
+.pg{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:8px 8px 8px 0;cursor:pointer;color:var(--ink);font-size:.95rem;border-radius:8px;transition:.2s}
+.pg span{font-size:1.3rem;color:var(--c);transition:.2s}
+.pg:hover,.pg:focus-visible{color:var(--c);background:color-mix(in srgb,var(--c) 8%,white);padding-left:8px}
+.pg:hover span{transform:translateX(4px)}
+.collab{margin-top:40px;background:linear-gradient(120deg,var(--navy),var(--green-d));color:#fff;border-radius:var(--radius);padding:38px 42px;display:flex;gap:30px;align-items:center;justify-content:space-between}
+.collab h3{font-size:1.7rem;margin:8px 0 10px}
+.collab p{color:#d6e2f2;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.collab .btn{flex:none;cursor:pointer}
+.pm{position:fixed;inset:0;z-index:90;background:rgba(8,20,45,.7);display:grid;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+.pm[hidden]{display:none}
+.pm-box{background:#fff;border-radius:22px;max-width:560px;width:100%;padding:36px 34px 32px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4);max-height:92vh;overflow:auto;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.pm-x{position:absolute;right:14px;top:10px;font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--muted);width:44px;height:44px}
+.pm-box small{color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.pm-box h3{font-size:1.5rem;color:var(--navy);margin:6px 0 12px;padding-right:30px}
+.pm-box>p{color:var(--muted);margin-bottom:18px}
+.pm-ask{background:var(--soft);border-left:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.pm-ask b{color:var(--navy)}.pm-ask p{font-size:.9rem;color:var(--muted)}
+.pm-box .btn{width:100%;justify-content:center;cursor:pointer}
 /* REVEAL */
 .rv{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -201,6 +226,7 @@ footer li a:hover{color:var(--gold)}
 
 /* RESPONSIVE */
 @media (max-width:980px){
+  .collab{flex-direction:column;align-items:flex-start;padding:30px 24px}
   section{padding:70px 0}
   .hero .wrap,.about,.vm-grid,.kontak{grid-template-columns:1fr}
   .hero-logo{order:-1;width:200px}
@@ -314,16 +340,17 @@ footer li a:hover{color:var(--gold)}
       <h2 class="sec-title">Empat bidang pengabdian</h2>
       <p class="sec-lead">Program yayasan untuk membangun kebersamaan dan kemandirian masyarakat Papua Selatan.</p>
     </div>
+    <p class="hint rv">Klik salah satu program untuk membaca penjelasannya dan ikut bekerja sama.</p>
     <div class="cards">
       <article class="card rv" style="--c:var(--navy)">
         <div class="ic" aria-hidden="true">🤝</div>
         <h3>Bidang Sosial, Budaya &amp; Kemanusiaan</h3>
         <p class="cd">Fokus pada peningkatan kesejahteraan sosial, pelestarian kearifan lokal, dan tanggap darurat kemanusiaan.</p>
         <ul>
-          <li>Program Makan Bergizi Gratis</li>
-          <li>Pengelolaan &amp; penyaluran program CSR / TJSL</li>
-          <li>Bantuan fakir miskin, panti asuhan, lansia &amp; disabilitas</li>
-          <li>Pelestarian budaya adat Papua &amp; festival kebhinekaan</li>
+          <li><button type="button" class="pg" data-i="0">Program Makan Bergizi Gratis<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="1">Pengelolaan &amp; penyaluran program CSR / TJSL<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="2">Bantuan fakir miskin, panti asuhan, lansia &amp; disabilitas<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="3">Pelestarian budaya adat Papua &amp; festival kebhinekaan<span aria-hidden="true">›</span></button></li>
         </ul>
       </article>
       <article class="card rv" style="--c:var(--orange)">
@@ -331,10 +358,10 @@ footer li a:hover{color:var(--gold)}
         <h3>Bidang Pendidikan, Agama &amp; Dakwah</h3>
         <p class="cd">Mencetak sumber daya manusia yang unggul, berakhlak mulia, serta menjaga kerukunan umat beragama.</p>
         <ul>
-          <li>Lembaga pendidikan formal, nonformal &amp; pelatihan kerja</li>
-          <li>Pemberian beasiswa bagi pelajar kurang mampu</li>
-          <li>Pembangunan &amp; pengelolaan sarana ibadah</li>
-          <li>Pembinaan keagamaan &amp; dakwah penuh toleransi</li>
+          <li><button type="button" class="pg" data-i="4">Lembaga pendidikan formal, nonformal &amp; pelatihan kerja<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="5">Pemberian beasiswa bagi pelajar kurang mampu<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="6">Pembangunan &amp; pengelolaan sarana ibadah<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="7">Pembinaan keagamaan &amp; dakwah penuh toleransi<span aria-hidden="true">›</span></button></li>
         </ul>
       </article>
       <article class="card rv" style="--c:var(--gold)">
@@ -342,10 +369,10 @@ footer li a:hover{color:var(--gold)}
         <h3>Pertanian, Peternakan, Perkebunan &amp; Perikanan</h3>
         <p class="cd">Mengoptimalkan potensi sumber daya alam lokal untuk kemandirian ekonomi kerakyatan.</p>
         <ul>
-          <li>Pengembangan tanaman pangan, hortikultura &amp; perkebunan</li>
-          <li>Budidaya peternakan sapi, kambing, dan unggas</li>
-          <li>Budidaya perikanan darat &amp; penyuluhan nelayan</li>
-          <li>Pembentukan kelompok usaha &amp; kemitraan pemasaran</li>
+          <li><button type="button" class="pg" data-i="8">Pengembangan tanaman pangan, hortikultura &amp; perkebunan<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="9">Budidaya peternakan sapi, kambing, dan unggas<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="10">Budidaya perikanan darat &amp; penyuluhan nelayan<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="11">Pembentukan kelompok usaha &amp; kemitraan pemasaran<span aria-hidden="true">›</span></button></li>
         </ul>
       </article>
       <article class="card rv" style="--c:var(--green)">
@@ -353,12 +380,21 @@ footer li a:hover{color:var(--gold)}
         <h3>Bidang Lingkungan Hidup &amp; Kehutanan</h3>
         <p class="cd">Menjaga kelestarian alam Papua Selatan agar tetap hijau dan berkelanjutan bagi generasi mendatang.</p>
         <ul>
-          <li>Rehabilitasi hutan, lahan &amp; penghijauan</li>
-          <li>Konservasi sumber daya alam &amp; mitigasi iklim</li>
-          <li>Edukasi lingkungan hidup &amp; pengelolaan sampah</li>
-          <li>Pendampingan masyarakat dalam pengelolaan hutan lestari</li>
+          <li><button type="button" class="pg" data-i="12">Rehabilitasi hutan, lahan &amp; penghijauan<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="13">Konservasi sumber daya alam &amp; mitigasi iklim<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="14">Edukasi lingkungan hidup &amp; pengelolaan sampah<span aria-hidden="true">›</span></button></li>
+          <li><button type="button" class="pg" data-i="15">Pendampingan masyarakat dalam pengelolaan hutan lestari<span aria-hidden="true">›</span></button></li>
         </ul>
       </article>
+    </div>
+    <div class="collab rv" id="ajakan">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Ajakan Kerja Sama</span>
+        <h3>Semua orang bisa ikut bangkit bersama</h3>
+        <p>Pemerintah, BUMN dan BUMD, perusahaan swasta, perguruan tinggi, lembaga keagamaan, organisasi masyarakat, donatur, relawan, hingga perorangan: setiap dukungan, besar maupun kecil, berarti bagi masyarakat Papua Selatan.</p>
+        <div class="chips"><span>Pemerintah</span><span>BUMN &amp; BUMD</span><span>Swasta / CSR</span><span>Perguruan tinggi</span><span>Lembaga keagamaan</span><span>Donatur &amp; relawan</span></div>
+      </div>
+      <a class="btn btn-gold wa-open" data-t="Halo Yayasan Bangkit Bersama Papua Selatan, saya tertarik untuk bekerja sama.">Ajak Kami Bekerja Sama</a>
     </div>
   </div>
 </section>
@@ -522,6 +558,16 @@ footer li a:hover{color:var(--gold)}
 </footer>
 
 <a class="wa-float" href="https://wa.me/6282134326767" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#25D366" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3z"/><path fill="#fff" d="M22.6 19.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.600s1.100 3 1.200 3.200c.2.2 2.200 3.400 5.400 4.700.8.3 1.400.5 1.800.6.8.2 1.500.2 2 .1.600-.1 1.900-.8 2.200-1.500.3-.8.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmT" hidden>
+  <div class="pm-box">
+    <button class="pm-x" type="button" aria-label="Tutup">&times;</button>
+    <small id="pmB"></small>
+    <h3 id="pmT"></h3>
+    <p id="pmD"></p>
+    <div class="pm-ask"><b>Mari bekerja sama</b><p>Kami mengundang pemerintah, dunia usaha, lembaga, donatur, relawan, dan masyarakat umum untuk terlibat dalam program ini, baik dalam bentuk dukungan dana, tenaga, keahlian, maupun kemitraan.</p></div>
+    <a class="btn btn-wa wa-open" id="pmW"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3z"/></svg>Saya ingin bekerja sama di program ini</a>
+  </div>
+</div>
 <div class="lb" id="lb" role="dialog" aria-label="Pratinjau foto"><img alt=""></div>
 
 <script>
@@ -535,6 +581,20 @@ const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',()=>{const i=g.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')}));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+const PD=["Penyediaan makanan bergizi gratis bagi masyarakat yang membutuhkan, terutama anak-anak, pelajar, dan kelompok rentan. Kegiatan ini tercantum dalam Akta Pendirian yayasan di bidang sosial, kemanusiaan, maupun keagamaan.", "Yayasan dapat menjadi mitra pelaksana program Tanggung Jawab Sosial dan Lingkungan (TJSL/CSR) dari perusahaan, BUMN, BUMD, dan badan usaha lainnya. Dana dikelola secara profesional, transparan, akuntabel, dan tepat sasaran, berdasarkan perjanjian kerja sama tertulis.", "Bantuan sosial dan kemanusiaan bagi fakir miskin, tuna wisma, anak yatim, lanjut usia, penyandang disabilitas, dan kelompok rentan lainnya, termasuk dukungan bagi panti asuhan, panti jompo, dan panti wreda.", "Pelestarian budaya lokal Papua, pembinaan masyarakat adat, serta pelestarian bahasa daerah, seni, adat istiadat, dan kearifan lokal. Festival budaya menjadi ruang perjumpaan yang memperkuat toleransi dan persatuan masyarakat Papua dan non-Papua.", "Penyelenggaraan pendidikan formal, nonformal, dan informal sesuai ketentuan peraturan, disertai pelatihan, seminar, lokakarya, dan pelatihan keterampilan kerja untuk meningkatkan kualitas sumber daya manusia.", "Bantuan pendidikan dan beasiswa bagi pelajar kurang mampu, sesuai kemampuan yayasan, agar anak-anak Papua Selatan dapat terus bersekolah.", "Pembangunan dan pengelolaan sarana ibadah, serta sarana pendidikan, sesuai ketentuan yang berlaku, sebagai tempat membina kehidupan beragama masyarakat.", "Pembinaan kehidupan beragama dan dakwah yang menjunjung tinggi toleransi, persatuan, dan kerukunan, termasuk kegiatan keagamaan formal dan nonformal serta studi banding keagamaan.", "Pengembangan usaha pertanian tanaman pangan, hortikultura, dan perkebunan berbasis potensi daerah secara berkelanjutan, dengan pelatihan dan penyuluhan bagi petani dan pekebun.", "Pengembangan peternakan sapi, kambing, unggas, dan ternak produktif lainnya, disertai pelatihan, pendampingan, dan penyediaan sarana produksi bagi peternak.", "Budidaya perikanan darat serta kegiatan perikanan lainnya sesuai ketentuan peraturan, dengan penyuluhan dan pendampingan bagi pembudidaya ikan dan nelayan.", "Pembentukan koperasi dan kelompok usaha bersama, serta pemasaran hasil produksi melalui kemitraan, agar petani, peternak, dan nelayan memperoleh nilai tambah dari hasil kerjanya.", "Rehabilitasi hutan dan lahan, penghijauan, serta perlindungan kawasan hutan di Papua Selatan bersama masyarakat dan para mitra.", "Konservasi sumber daya alam dan upaya mitigasi perubahan iklim bersama masyarakat, pemerintah, perguruan tinggi, dan dunia usaha.", "Edukasi lingkungan hidup serta pengelolaan sampah dan limbah untuk menumbuhkan kesadaran dan kebiasaan menjaga lingkungan di tengah masyarakat.", "Pendampingan masyarakat dalam pengelolaan hutan dan lingkungan secara lestari dan berkelanjutan, dengan menghormati hak masyarakat adat Papua serta ketentuan peraturan."];
+const WA='https://wa.me/6282134326767?text=';
+const pm=document.getElementById('pm');let lastF=null;
+function openPm(i,btn){const b=document.querySelector('.pg[data-i="'+i+'"]');const card=b.closest('.card');
+  const name=b.firstChild.textContent.trim(),bid=card.querySelector('h3').textContent;
+  document.getElementById('pmB').textContent=bid;document.getElementById('pmT').textContent=name;document.getElementById('pmD').textContent=PD[i];
+  document.getElementById('pmW').dataset.t='Halo Yayasan Bangkit Bersama Papua Selatan, saya tertarik bekerja sama pada program: '+name+' ('+bid+').';
+  lastF=btn;pm.hidden=false;document.body.style.overflow='hidden';pm.querySelector('.pm-x').focus();}
+function closePm(){pm.hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()}
+document.querySelectorAll('.pg').forEach(b=>b.addEventListener('click',()=>openPm(b.dataset.i,b)));
+pm.addEventListener('click',e=>{if(e.target===pm||e.target.closest('.pm-x'))closePm()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closePm()});
+document.querySelectorAll('.wa-open').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.open(WA+encodeURIComponent(a.dataset.t),'_blank','noopener')}));
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('kontakForm').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
